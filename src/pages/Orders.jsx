@@ -1,3 +1,4 @@
+import{NavLink} from 'react-router';
 import { Header } from '../components/Header'
 import './Orders.css'
 
@@ -5,6 +6,7 @@ export function Orders(){
     return (
         <>
             <title>Orders</title>
+            <link rel="icon" type="image/svg+xml" href="orders-favicon.png" />
             <Header></Header>
 
             <div className="orders-page">
@@ -53,11 +55,11 @@ export function Orders(){
                     </div>
 
                     <div className="product-actions">
-                    <a href="/tracking">
+                    <NavLink to="/tracking">
                         <button className="track-package-button button-secondary">
                         Track package
                         </button>
-                    </a>
+                    </NavLink>
                     </div>
 
                     <div className="product-image-container">
@@ -81,11 +83,11 @@ export function Orders(){
                     </div>
 
                     <div className="product-actions">
-                    <a href="/tracking">
+                    <NavLink  to="/tracking">
                         <button className="track-package-button button-secondary">
                         Track package
                         </button>
-                    </a>
+                    </NavLink>
                     </div>
                 </div>
                 </div>
@@ -132,11 +134,11 @@ export function Orders(){
                     </div>
 
                     <div className="product-actions">
-                    <a href="/tracking">
+                    <NavLink to="/tracking">
                         <button className="track-package-button button-secondary">
                         Track package
                         </button>
-                    </a>
+                    </NavLink>
                     </div>
                 </div>
                 </div>
