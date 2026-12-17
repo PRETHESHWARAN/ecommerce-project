@@ -1,65 +1,92 @@
-import {Header} from '../components/Header'
-import './HomePage.css';
+import axios from 'axios';
+import{useEffect, useState} from 'react';
+import { Header } from "../components/Header";
+// import { products } from "../../Starting-code/data/products";
+import "./HomePage.css";
 
-export function HomePage(){
-    return(
-        <>
-            <link rel="icon" type="image/svg+xml" href="home-favicon.png" />
-            <title>Ecommerce-project</title>
-            
-            <Header></Header>
-            <div className="home-page">
-            <div className="products-grid">
-                <div className="product-container">
-                <div className="product-image-container">
-                    <img className="product-image"
-                    src="images/products/athletic-cotton-socks-6-pairs.jpg" />
-                </div>
+export function HomePage() {
 
-                <div className="product-name limit-text-to-2-lines">
-                    Black and Gray Athletic Cotton Socks - 6 Pairs
-                </div>
+  const [products, setProducts] = useState([]);
+  const [carts, setCarts] = useState([]);
+  useEffect(()=>{
+  axios.get('/api/products')
+    .then((response)=>{
+      setProducts(response.data);
+    });
 
-                <div className="product-rating-container">
-                    <img className="product-rating-stars"
-                    src="images/ratings/rating-45.png" />
-                    <div className="product-rating-count link-primary">
-                    87
-                    </div>
-                </div>
+     axios.get('/api/cart-items')
+    .then((response)=>{
+      setCarts(response.data);
+    });
+  },[]);
 
-                <div className="product-price">
-                    $10.90
-                </div>
 
-                <div className="product-quantity-container">
+  // console.log(products);
+ 
+  return (
+    <>
+      <link rel="icon" type="image/svg+xml" href="home-favicon.png" />
+      <title>Ecommerce-project</title>
+
+      <Header carts={carts}></Header>
+      <div className="home-page">
+        <div className="products-grid">
+          {products.map((product) => {
+            return (
+              <>
+                <div key={product.id} className="product-container">
+                  <div className="product-image-container">
+                    <img
+                      className="product-image"
+                      src={product.image}
+                    />
+                  </div>
+
+                  <div className="product-name limit-text-to-2-lines">
+                    {product.name}
+                  </div>
+
+                  <div className="product-rating-container">
+                    <img
+                      className="product-rating-stars"
+                      src={`images/ratings/rating-${product.rating.stars*10}.png`}
+                    />
+                    <div className="product-rating-count link-primary">87</div>
+                  </div>
+
+                  <div className="product-price">${(product.priceCents/100).toFixed(2)}</div>
+
+                  <div className="product-quantity-container">
                     <select>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
-                    <option value="8">8</option>
-                    <option value="9">9</option>
-                    <option value="10">10</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="8">8</option>
+                      <option value="9">9</option>
+                      <option value="10">10</option>
                     </select>
-                </div>
+                  </div>
 
-                <div className="product-spacer"></div>
+                  <div className="product-spacer"></div>
 
-                <div className="added-to-cart">
+                  <div className="added-to-cart">
                     <img src="images/icons/checkmark.png" />
                     Added
-                </div>
+                  </div>
 
-                <button className="add-to-cart-button button-primary">
+                  <button className="add-to-cart-button button-primary">
                     Add to Cart
-                </button>
+                  </button>
                 </div>
+              </>
+            );
+          })}
 
-                <div className="product-container">
+          {/* <div className="product-container">
                 <div className="product-image-container">
                     <img className="product-image"
                     src="images/products/intermediate-composite-basketball.jpg" />
@@ -155,9 +182,9 @@ export function HomePage(){
                 <button className="add-to-cart-button button-primary">
                     Add to Cart
                 </button>
-                </div>
-            </div>
-            </div>
+                </div> */}
+        </div>
+      </div>
     </>
-    );
+  );
 }
