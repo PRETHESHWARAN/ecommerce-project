@@ -2,12 +2,12 @@ import{NavLink} from 'react-router';
 import { Header } from '../components/Header'
 import './Orders.css'
 
-export function Orders(){
+export function Orders({carts}){
     return (
         <>
             <title>Orders</title>
             <link rel="icon" type="image/svg+xml" href="orders-favicon.png" />
-            <Header></Header>
+            <Header carts={carts}></Header>
 
             <div className="orders-page">
             <div className="page-title">Your Orders</div>
